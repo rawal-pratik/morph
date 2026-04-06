@@ -129,7 +129,7 @@ export default function PromptInput() {
   const hasLastIntent = useGalleryStore((s) => s.lastIntent !== null);
 
   return (
-    <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 w-full max-w-md px-4">
+    <div className="absolute bottom-6 sm:bottom-20 left-1/2 -translate-x-1/2 z-30 w-full max-w-[calc(100%-2rem)] sm:max-w-md px-2 sm:px-4">
       {/* Remix indicator */}
       {remixSourceId && (
         <div className="mb-1.5 flex justify-center">
@@ -155,7 +155,7 @@ export default function PromptInput() {
 
       {/* Input container */}
       <div
-        className="flex items-center gap-3 rounded-full px-6 py-3 backdrop-blur-xl"
+        className="flex items-center gap-2 sm:gap-3 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 backdrop-blur-xl"
         style={{
           background: "rgba(255,255,255,0.04)",
           border: "1px solid rgba(255,255,255,0.08)",
@@ -173,7 +173,7 @@ export default function PromptInput() {
             : "Describe a blob... e.g. \"aggressive molten metal\""
           }
           disabled={isProcessing}
-          className="flex-1 bg-transparent text-white/80 text-sm placeholder:text-white/20
+          className="flex-1 bg-transparent text-white/80 text-xs sm:text-sm placeholder:text-white/20
                      outline-none caret-white/50 disabled:opacity-50"
           style={{ paddingLeft: 12, paddingRight: 12 }}
           autoComplete="off"

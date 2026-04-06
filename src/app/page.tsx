@@ -67,15 +67,15 @@ export default function Home() {
       />
 
       {/* Top-left branding */}
-      <div className="absolute top-7 left-8 md:left-14 z-10 animate-fade-in pointer-events-none select-none">
-        <span className="text-[10px] tracking-[0.25em] uppercase text-white/20 font-semibold">
+      <div className="absolute top-4 left-4 sm:top-7 sm:left-8 md:left-14 z-10 animate-fade-in pointer-events-none select-none">
+        <span className="text-[9px] sm:text-[10px] 2xl:text-xs tracking-[0.25em] uppercase text-white/20 font-semibold">
           Pratik
         </span>
       </div>
 
-      {/* Hint — bottom right */}
-      <div className="absolute bottom-8 right-8 md:right-14 z-10 animate-fade-in pointer-events-none select-none">
-        <span className="text-[10px] tracking-[0.12em] text-white/15 font-medium">
+      {/* Hint — bottom right (hidden on mobile to avoid clutter) */}
+      <div className="hidden sm:block absolute bottom-8 right-8 md:right-14 z-10 animate-fade-in pointer-events-none select-none">
+        <span className="text-[10px] 2xl:text-xs tracking-[0.12em] text-white/15 font-medium">
           Drag or scroll to explore
         </span>
       </div>

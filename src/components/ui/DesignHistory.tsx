@@ -77,7 +77,7 @@ function SessionCard({
       </div>
 
       {/* Actions */}
-      <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="flex gap-2 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
         <button
           onClick={onLoad}
           className="text-[10px] uppercase tracking-wider text-white/40 hover:text-white/80 transition-colors px-2 py-1 rounded bg-white/5 hover:bg-white/10"
@@ -150,7 +150,7 @@ export default function DesignHistory({
 
       {/* Panel */}
       <div
-        className="fixed top-0 right-0 z-50 h-full w-72 flex flex-col transition-transform duration-300 ease-out"
+        className="fixed top-0 right-0 z-50 h-full w-[85vw] sm:w-72 max-w-80 flex flex-col transition-transform duration-300 ease-out"
         style={{
           transform: isOpen ? "translateX(0)" : "translateX(100%)",
           background: "rgba(8,8,24,0.92)",

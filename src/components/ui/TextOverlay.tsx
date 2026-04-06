@@ -50,37 +50,37 @@ export default function TextOverlay() {
 
   return (
     <div className="absolute inset-0 z-10 pointer-events-none select-none flex items-center justify-center">
-      <div ref={textRef} className="flex flex-col items-center text-center" style={{ opacity: 1 }}>
+      <div ref={textRef} className="flex flex-col items-center text-center px-4" style={{ opacity: 1 }}>
         {/* Main label */}
         <h2
-          className="text-[clamp(3rem,8vw,7rem)] leading-[0.9] tracking-[-0.03em] text-white uppercase"
+          className="text-[clamp(2rem,8vw,7rem)] 2xl:text-[clamp(5rem,6vw,9rem)] leading-[0.9] tracking-[-0.03em] text-white uppercase"
           style={{ fontFamily: "var(--font-display), system-ui, sans-serif", fontWeight: 900 }}
         >
           {config.label}
         </h2>
 
         {/* Sublabel */}
-        <p className="mt-3 text-sm md:text-base text-white/25 font-light tracking-[0.08em] uppercase">
+        <p className="mt-2 sm:mt-3 text-xs sm:text-sm md:text-base 2xl:text-lg text-white/25 font-light tracking-[0.08em] uppercase">
           {config.sublabel}
         </p>
 
         {/* AI explanation */}
         {explainText && (
-          <p className="mt-2 max-w-xs text-[10px] text-white/15 font-light tracking-[0.04em] leading-relaxed text-center">
+          <p className="mt-1.5 sm:mt-2 max-w-[200px] sm:max-w-xs text-[9px] sm:text-[10px] 2xl:text-xs text-white/15 font-light tracking-[0.04em] leading-relaxed text-center">
             {explainText}
           </p>
         )}
       </div>
 
       {/* Dot navigation */}
-      <div className="absolute bottom-8 flex gap-2">
+      <div className="absolute bottom-28 sm:bottom-8 flex gap-1.5 sm:gap-2">
         {configs.map((_, i) => (
           <div
             key={i}
             className="transition-all duration-400 rounded-full"
             style={{
-              width: i === activeIndex ? 20 : 6,
-              height: 6,
+              width: i === activeIndex ? 16 : 5,
+              height: 5,
               backgroundColor:
                 i === activeIndex
                   ? "rgba(255,255,255,0.7)"

@@ -30,8 +30,14 @@ export default function CursorTrail() {
   );
   const raf = useRef<number>(0);
   const colorRef = useRef<[number, number, number]>(hexToRgb(useGalleryStore.getState().configs[0].color));
+  const isTouchDevice = useRef(false);
 
   useEffect(() => {
+    // Skip cursor trail on touch-primary devices (phones, tablets)
+    isTouchDevice.current =
+      "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    if (isTouchDevice.current) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d")!;

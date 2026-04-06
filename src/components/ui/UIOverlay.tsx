@@ -51,7 +51,7 @@ export default function UIOverlay() {
 
   return (
     <div
-      className="absolute bottom-24 left-8 md:left-14 z-20 pointer-events-none select-none"
+      className="absolute bottom-[72px] sm:bottom-24 left-4 sm:left-8 md:left-14 z-20 pointer-events-none select-none hidden sm:block"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0)" : "translateY(6px)",
@@ -67,7 +67,7 @@ export default function UIOverlay() {
               <span className="text-[9px] tracking-[0.12em] uppercase text-white/20 w-14 shrink-0">
                 {LABELS[key]}
               </span>
-              <span className="text-[10px] text-white/35 font-light leading-snug max-w-[200px] truncate">
+              <span className="text-[10px] 2xl:text-xs text-white/35 font-light leading-snug max-w-[160px] sm:max-w-[200px] 2xl:max-w-[280px] truncate">
                 {value}
               </span>
             </li>

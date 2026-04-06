@@ -4,18 +4,17 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import TextOverlay from "@/components/ui/TextOverlay";
 import CursorTrail from "@/components/ui/CursorTrail";
-import { useGalleryStore, BLOB_SPACING, BLOB_COUNT, BLOB_POSITIONS } from "@/stores/useBlobStore";
-import { BLOB_CONFIGS } from "@/components/canvas/Blob";
+import PromptInput from "@/components/ui/PromptInput";
+import DesignHistory from "@/components/ui/DesignHistory";
+import UIOverlay from "@/components/ui/UIOverlay";
+import { useGalleryStore, BLOB_SPACING } from "@/stores/useBlobStore";
 
 const Scene = dynamic(() => import("@/components/canvas/Scene"), { ssr: false });
 
-// Pre-compute per-blob gradient colors (blob color at low opacity)
 function hexToRgb(hex: string): [number, number, number] {
   const v = parseInt(hex.replace("#", ""), 16);
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
 }
-
-const BLOB_RGBS = BLOB_CONFIGS.map((c) => hexToRgb(c.color));
 
 export default function Home() {
   const gradientRef = useRef<HTMLDivElement>(null);
@@ -24,13 +23,16 @@ export default function Home() {
   useEffect(() => {
     const unsub = useGalleryStore.subscribe((state) => {
       if (!gradientRef.current) return;
-      const camX = Math.max(0, Math.min(BLOB_POSITIONS[BLOB_COUNT - 1], state.cameraX));
+      const { configs } = state;
+      const count = configs.length;
+      const maxX = (count - 1) * BLOB_SPACING;
+      const camX = Math.max(0, Math.min(maxX, state.cameraX));
       const segment = camX / BLOB_SPACING;
-      const i = Math.min(Math.floor(segment), BLOB_COUNT - 2);
+      const i = Math.min(Math.floor(segment), Math.max(count - 2, 0));
       const t = segment - i;
 
-      const [r1, g1, b1] = BLOB_RGBS[i];
-      const [r2, g2, b2] = BLOB_RGBS[i + 1];
+      const [r1, g1, b1] = hexToRgb(configs[i].color);
+      const [r2, g2, b2] = hexToRgb(configs[i + 1]?.color ?? configs[i].color);
       const r = Math.round(r1 + (r2 - r1) * t);
       const g = Math.round(g1 + (g2 - g1) * t);
       const b = Math.round(b1 + (b2 - b1) * t);
@@ -54,7 +56,15 @@ export default function Home() {
       />
       <Scene />
       <TextOverlay />
+      <UIOverlay />
       <CursorTrail />
+      <PromptInput />
+      <DesignHistory
+        onRemix={(session) => {
+          const remix = (window as unknown as Record<string, Function>).__blobmixerRemix;
+          if (remix) remix(session.prompt, session.id);
+        }}
+      />
 
       {/* Top-left branding */}
       <div className="absolute top-7 left-8 md:left-14 z-10 animate-fade-in pointer-events-none select-none">

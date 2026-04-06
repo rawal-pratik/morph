@@ -5,8 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { MathUtils } from "three";
 import {
   useGalleryStore,
-  BLOB_POSITIONS,
-  BLOB_COUNT,
+  BLOB_SPACING,
 } from "@/stores/useBlobStore";
 
 // ---------------------------------------------------------------------------
@@ -63,10 +62,11 @@ export default function CameraController() {
 
     // --- Update activeIndex based on proximity ---
     if (!snapped.current || store.isDragging) {
+      const count = store.configs.length;
       let closest = 0;
       let minDist = Infinity;
-      for (let i = 0; i < BLOB_COUNT; i++) {
-        const dist = Math.abs(BLOB_POSITIONS[i] - store.cameraTargetX);
+      for (let i = 0; i < count; i++) {
+        const dist = Math.abs(i * BLOB_SPACING - store.cameraTargetX);
         if (dist < minDist) {
           minDist = dist;
           closest = i;

@@ -3,15 +3,27 @@
 import { memo, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ACESFilmicToneMapping, SRGBColorSpace } from "three";
-import Blob, { BLOB_CONFIGS } from "./Blob";
+import Blob from "./Blob";
 import CameraController from "./CameraController";
 import BackgroundElements from "./BackgroundElements";
 import BackgroundTheme from "./BackgroundTheme";
 import PostEffects from "./PostEffects";
+import { useGalleryStore } from "@/stores/useBlobStore";
 
 // ---------------------------------------------------------------------------
 // Scene contents — horizontal blob line + lighting + background + FX
 // ---------------------------------------------------------------------------
+
+function BlobGroup() {
+  const configs = useGalleryStore((s) => s.configs);
+  return (
+    <>
+      {configs.map((_, i) => (
+        <Blob key={i} index={i} />
+      ))}
+    </>
+  );
+}
 
 const SceneContents = memo(function SceneContents() {
   return (
@@ -34,10 +46,8 @@ const SceneContents = memo(function SceneContents() {
       {/* Parallax background elements */}
       <BackgroundElements />
 
-      {/* Horizontal blob array */}
-      {BLOB_CONFIGS.map((_, i) => (
-        <Blob key={i} index={i} />
-      ))}
+      {/* Horizontal blob array — reads configs from store */}
+      <BlobGroup />
 
       {/* Camera horizontal movement + snap */}
       <CameraController />

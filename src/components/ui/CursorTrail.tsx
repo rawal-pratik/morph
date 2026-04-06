@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { useGalleryStore } from "@/stores/useBlobStore";
-import { BLOB_CONFIGS } from "@/components/canvas/Blob";
 
 // ---------------------------------------------------------------------------
 // CursorTrail — canvas overlay that renders a fading trail of soft dots
@@ -30,7 +29,7 @@ export default function CursorTrail() {
     Array.from({ length: TRAIL_LENGTH }, () => ({ x: -100, y: -100 }))
   );
   const raf = useRef<number>(0);
-  const colorRef = useRef<[number, number, number]>(hexToRgb(BLOB_CONFIGS[0].color));
+  const colorRef = useRef<[number, number, number]>(hexToRgb(useGalleryStore.getState().configs[0].color));
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -54,8 +53,8 @@ export default function CursorTrail() {
 
     // Subscribe to active blob colour changes
     const unsub = useGalleryStore.subscribe((state) => {
-      const target = hexToRgb(BLOB_CONFIGS[state.activeIndex].color);
-      colorRef.current = target;
+      const cfg = state.configs[state.activeIndex];
+      if (cfg) colorRef.current = hexToRgb(cfg.color);
     });
 
     // Animation loop

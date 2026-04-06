@@ -12,7 +12,7 @@ import {
   CircleGeometry,
   PlaneGeometry,
 } from "three";
-import { useGalleryStore, BLOB_SPACING, BLOB_COUNT } from "@/stores/useBlobStore";
+import { useGalleryStore, BLOB_SPACING } from "@/stores/useBlobStore";
 
 // ---------------------------------------------------------------------------
 // Seeded pseudo-random (deterministic layout across loads)
@@ -29,7 +29,7 @@ function seeded(seed: number) {
 // Config
 // ---------------------------------------------------------------------------
 
-const TOTAL_SPAN = BLOB_SPACING * (BLOB_COUNT - 1); // 25 world units
+const TOTAL_SPAN = BLOB_SPACING * 5; // approximate span for element distribution
 const DOT_COUNT = 60;
 const RING_COUNT = 14;
 const LINE_COUNT = 18;

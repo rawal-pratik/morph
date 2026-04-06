@@ -1,65 +1,74 @@
-import Image from "next/image";
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useRef } from "react";
+import TextOverlay from "@/components/ui/TextOverlay";
+import CursorTrail from "@/components/ui/CursorTrail";
+import { useGalleryStore, BLOB_SPACING, BLOB_COUNT, BLOB_POSITIONS } from "@/stores/useBlobStore";
+import { BLOB_CONFIGS } from "@/components/canvas/Blob";
+
+const Scene = dynamic(() => import("@/components/canvas/Scene"), { ssr: false });
+
+// Pre-compute per-blob gradient colors (blob color at low opacity)
+function hexToRgb(hex: string): [number, number, number] {
+  const v = parseInt(hex.replace("#", ""), 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+
+const BLOB_RGBS = BLOB_CONFIGS.map((c) => hexToRgb(c.color));
 
 export default function Home() {
+  const gradientRef = useRef<HTMLDivElement>(null);
+
+  // Imperatively update the gradient overlay color every frame
+  useEffect(() => {
+    const unsub = useGalleryStore.subscribe((state) => {
+      if (!gradientRef.current) return;
+      const camX = Math.max(0, Math.min(BLOB_POSITIONS[BLOB_COUNT - 1], state.cameraX));
+      const segment = camX / BLOB_SPACING;
+      const i = Math.min(Math.floor(segment), BLOB_COUNT - 2);
+      const t = segment - i;
+
+      const [r1, g1, b1] = BLOB_RGBS[i];
+      const [r2, g2, b2] = BLOB_RGBS[i + 1];
+      const r = Math.round(r1 + (r2 - r1) * t);
+      const g = Math.round(g1 + (g2 - g1) * t);
+      const b = Math.round(b1 + (b2 - b1) * t);
+
+      gradientRef.current.style.background =
+        `radial-gradient(ellipse 80% 65% at 50% 48%, rgba(${r},${g},${b},0.08) 0%, rgba(${r},${g},${b},0.03) 50%, transparent 75%)`;
+    });
+    return unsub;
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="relative w-full h-screen overflow-hidden bg-[#0a0a1a]">
+      {/* Color-themed radial gradient — shifts per blob */}
+      <div
+        ref={gradientRef}
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 65% at 50% 48%, rgba(68,102,255,0.08) 0%, rgba(68,102,255,0.03) 50%, transparent 75%)",
+        }}
+      />
+      <Scene />
+      <TextOverlay />
+      <CursorTrail />
+
+      {/* Top-left branding */}
+      <div className="absolute top-7 left-8 md:left-14 z-10 animate-fade-in pointer-events-none select-none">
+        <span className="text-[10px] tracking-[0.25em] uppercase text-white/20 font-semibold">
+          Pratik
+        </span>
+      </div>
+
+      {/* Hint — bottom right */}
+      <div className="absolute bottom-8 right-8 md:right-14 z-10 animate-fade-in pointer-events-none select-none">
+        <span className="text-[10px] tracking-[0.12em] text-white/15 font-medium">
+          Drag or scroll to explore
+        </span>
+      </div>
+    </main>
   );
 }
